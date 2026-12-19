@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>النطاق الآمن ونقاط اللقاء — Volt Rent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="34f16d7c202be238===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-slate-navy': '#0F172A',
+        'trust-emerald': '#10B981',
+        'electric-indigo': '#4F46E5',
+        'soft-cool-gray': '#F8FAFC',
+        'pure-white': '#FFFFFF',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#1D00A5',
+        'secondary': '#006C49',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#BEFFDB',
+        'on-secondary-container': '#003824',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'on-surface-variant': '#3F465C',
+        'outline': '#565E74',
+        'outline-variant': '#CBD5E1',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[1024px] w-full bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface whitespace-nowrap" data-design-text-token="headline-md">Volt Rent</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container w-fit whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">موثق بالهوية الوطنية</span>
+              </span>
+            </div>
+          </a>
+
+          <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-gutter-xs lg:gap-gutter-sm">
+            <a href="../dashboard/Dashboard.html" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">لوحة التحكم</a>
+            <a href="../device-details/DeviceDetails.html" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">الأجهزة والفحص</a>
+            <a href="SafeZone.html" class="px-3 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">النطاق الآمن</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+            <span class="w-2 h-2 rounded-full bg-trust-emerald" aria-hidden="true"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">حماية GPS نشطة</span>
+          </span>
+          <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+            <span data-design-text-token="label-sm">لوحة التحكم</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Safe Zone Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-gutter-lg flex flex-col gap-gutter-lg flex-1">
+
+      <!-- Page Intro & Geofence Radius Control -->
+      <section class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">النطاق الآمن ونقاط اللقاء المعتمدة</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">اختر نقطة تسليم مراقبة بالكاميرات والأمن لضمان فحص الجهاز وحماية مبلغ الضمان</p>
+        </div>
+
+        <!-- Interactive Geofence Radius Slider -->
+        <div class="flex items-center gap-gutter-md bg-surface-container-low rounded-md border border-outline-variant px-gutter-md py-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">نصف قطر النطاق الآمن</span>
+            <span id="radius-value" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">1.5 كم</span>
+          </div>
+          <input id="radius-slider" type="range" min="0.5" max="5" step="0.5" value="1.5" oninput="updateRadius(this.value)" aria-label="نصف قطر النطاق الآمن" class="w-32 accent-primary cursor-pointer">
+        </div>
+      </section>
+
+      <!-- 12-Col Layout: Interactive Map + Hubs (7 Cols) & Booking Panel (5 Cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left/Start Column: Interactive Map & Hub Directory (7 Cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Interactive Cairo/Giza Safe Zone Map -->
+          <section class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+            <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-lg text-secondary" aria-hidden="true">my_location</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">خريطة التغطية الآمنة (القاهرة الكبرى)</span>
+              </div>
+              <span id="map-selected-badge" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">كايرو فيستيفال سيتي</span>
+            </div>
+
+            <!-- Vector Interactive Map Canvas -->
+            <div class="relative h-80 bg-surface-container-low overflow-hidden select-none">
+              <!-- Subtle Map Grid & Nile River SVG -->
+              <svg viewBox="0 0 800 360" class="w-full h-full" aria-hidden="true">
+                <defs>
+                  <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#CBD5E1" stroke-width="0.7" opacity="0.55"></path>
+                  </pattern>
+                </defs>
+                <rect width="800" height="360" fill="url(#map-grid)"></rect>
+                <!-- Major Roads -->
+                <path d="M 0 180 Q 260 150 480 175 T 800 140" fill="none" stroke="#E2E8F0" stroke-width="10"></path>
+                <path d="M 380 0 Q 370 180 410 360" fill="none" stroke="#E2E8F0" stroke-width="12"></path>
+                <path d="M 120 70 L 680 280" fill="none" stroke="#E2E8F0" stroke-width="6"></path>
+                <!-- Nile River -->
+                <path d="M 340 0 C 355 95, 315 190, 345 270 C 360 315, 350 340, 355 360" fill="none" stroke="#4F46E5" stroke-opacity="0.22" stroke-width="22" stroke-linecap="round"></path>
+                <!-- Dynamic Geofence Circle -->
+                <circle id="geofence-ring" cx="590" cy="140" r="65" fill="#10B981" fill-opacity="0.14" stroke="#006C49" stroke-width="2" stroke-dasharray="6 4"></circle>
+              </svg>
+
+              <!-- Interactive Hub Pins -->
+              <button type="button" onclick="selectHub(&#39;cfc&#39;)" data-pin="cfc" style="top: 32%; left: 71%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group">
+                <span class="px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm shadow-sm whitespace-nowrap">كايرو فيستيفال</span>
+                <span class="w-8 h-8 rounded-full bg-primary text-on-primary border-2 border-pure-white shadow-md flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">shield</span>
+                </span>
+              </button>
+
+              <button type="button" onclick="selectHub(&#39;citystars&#39;)" data-pin="citystars" style="top: 34%; left: 53%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group">
+                <span class="px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm shadow-sm whitespace-nowrap">سيتي ستارز</span>
+                <span class="w-8 h-8 rounded-full bg-surface-container-lowest text-secondary border-2 border-secondary shadow-md flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>
+                </span>
+              </button>
+
+              <button type="button" onclick="selectHub(&#39;maadi&#39;)" data-pin="maadi" style="top: 72%; left: 48%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group">
+                <span class="px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm shadow-sm whitespace-nowrap">المعادي جراند مول</span>
+                <span class="w-8 h-8 rounded-full bg-surface-container-lowest text-secondary border-2 border-secondary shadow-md flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>
+                </span>
+              </button>
+
+              <button type="button" onclick="selectHub(&#39;mallofarab&#39;)" data-pin="mallofarab" style="top: 38%; left: 19%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group">
+                <span class="px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm shadow-sm whitespace-nowrap">مول العرب</span>
+                <span class="w-8 h-8 rounded-full bg-surface-container-lowest text-secondary border-2 border-secondary shadow-md flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>
+                </span>
+              </button>
+
+              <button type="button" onclick="selectHub(&#39;mallofegypt&#39;)" data-pin="mallofegypt" style="top: 68%; left: 23%;" class="map-pin absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 group">
+                <span class="px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm shadow-sm whitespace-nowrap">مول مصر</span>
+                <span class="w-8 h-8 rounded-full bg-surface-container-lowest text-secondary border-2 border-secondary shadow-md flex items-center justify-center">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">location_on</span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Hub Area Filters & Cards List -->
+          <section class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">نقاط اللقاء الآمنة المتاحة</h2>
+              <div role="tablist" aria-label="تصفية المناطق" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded-md bg-surface-container-low border border-outline-variant">
+                <button type="button" role="tab" aria-selected="true" onclick="filterHubs(&#39;all&#39;, this)" class="area-tab px-2.5 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-sm">الكل</button>
+                <button type="button" role="tab" aria-selected="false" onclick="filterHubs(&#39;east&#39;, this)" class="area-tab px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-sm">شرق القاهرة</button>
+                <button type="button" role="tab" aria-selected="false" onclick="filterHubs(&#39;south&#39;, this)" class="area-tab px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-sm">المعادي</button>
+                <button type="button" role="tab" aria-selected="false" onclick="filterHubs(&#39;west&#39;, this)" class="area-tab px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-sm">6 أكتوبر</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+              <!-- Hub 1 -->
+              <div role="button" tabindex="0" onclick="selectHub(&#39;cfc&#39;)" data-hub-card="cfc" data-area="east" class="hub-card bg-surface-container-lowest rounded-lg border-2 border-primary shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">كايرو فيستيفال سيتي</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">التجمع الخامس • بوابة النافورة</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">1.2 كم</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">كاميرات 24/7</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">أمن خاص</span>
+                </div>
+              </div>
+
+              <!-- Hub 2 -->
+              <div role="button" tabindex="0" onclick="selectHub(&#39;citystars&#39;)" data-hub-card="citystars" data-area="east" class="hub-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:border-primary transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">سيتي ستارز مول</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">مدينة نصر • البوابة الرئيسية 1</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">3.4 كم</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">كاميرات 24/7</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">نقطة فحص</span>
+                </div>
+              </div>
+
+              <!-- Hub 3 -->
+              <div role="button" tabindex="0" onclick="selectHub(&#39;maadi&#39;)" data-hub-card="maadi" data-area="south" class="hub-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:border-primary transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">المعادي جراند مول</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">المعادي • الساحة الأمامية</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">4.1 كم</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">تغطية 5G</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">أمن خاص</span>
+                </div>
+              </div>
+
+              <!-- Hub 4 -->
+              <div role="button" tabindex="0" onclick="selectHub(&#39;mallofarab&#39;)" data-hub-card="mallofarab" data-area="west" class="hub-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:border-primary transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <div>
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">مول العرب</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">6 أكتوبر • ميدان جهينة</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">8.5 كم</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">كاميرات 24/7</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm">موقف سيارات</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right/End Column: Selected Hub Preview & Booking Confirmation (5 Cols) -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md lg:sticky lg:top-24">
+
+          <!-- Selected Hub Preview Card -->
+          <section class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+            <div class="aspect-video bg-surface-container-low relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAK_D_5ax8zxoIrdUEFPKT7mmfWxetuKqCQyxj66pQy8fDUBl5jJNUEbO7XIlX9vcBl1gJxl6OOB0K6dtFFkqq26CdSyjQlAcdxzwW7DQdlVE75JxPwUteIKteJnH0dBSrJEdpVX5ivBNrikSPRuVbyJJPjHE5fIozR2HJUhA0NX15qzRspljT7_QTEWwZjSUIKJjhm3zSdJKvbaczB_YfRzgFlD_z6XfHTqIBzg37fUCE9aRf_7Q" alt="نقطة اللقاء الآمنة" class="w-full h-full object-cover" data-stitch-original-src="279eae5a4f1b7896===../../images/cairo_safe_hub.jpg">
+              <span class="absolute top-3 start-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">videocam</span>
+                <span data-design-text-token="label-sm">نقطة مراقبة 99% أمان</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h2 id="selected-hub-name" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">كايرو فيستيفال سيتي</h2>
+              <p id="selected-hub-address" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">التجمع الخامس، القاهرة الجديدة • بجوار مكتب خدمة العملاء</p>
+            </div>
+          </section>
+
+          <!-- Booking Form / Confirmed Pass -->
+          <section id="booking-form-card" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">تأكيد موعد التسليم الآمن</h3>
+              <span id="booking-device-badge" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">MacBook Pro 16&#34;</span>
+            </div>
+
+            <!-- Time Slot Picker -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">اختر الموعد المناسب</span>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <button type="button" onclick="selectSlot(&#39;اليوم، 04:30 مساءً&#39;, this)" class="slot-btn py-2 px-3 rounded-md border border-primary bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">اليوم، 04:30 مساءً</button>
+                <button type="button" onclick="selectSlot(&#39;اليوم، 07:00 مساءً&#39;, this)" class="slot-btn py-2 px-3 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm tabular-nums">اليوم، 07:00 مساءً</button>
+                <button type="button" onclick="selectSlot(&#39;غداً، 01:00 ظهراً&#39;, this)" class="slot-btn py-2 px-3 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm tabular-nums">غداً، 01:00 ظهراً</button>
+                <button type="button" onclick="selectSlot(&#39;غداً، 05:30 مساءً&#39;, this)" class="slot-btn py-2 px-3 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm tabular-nums">غداً، 05:30 مساءً</button>
+              </div>
+            </div>
+
+            <!-- Safety Checklist -->
+            <ul class="bg-surface-container-low rounded-md p-gutter-sm border border-outline-variant flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-base text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">حجز مبلغ الضمان في محفظة Volt الآمنة</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface">
+                <span class="material-symbols-outlined text-base text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm">تفعيل رمز الاستلام QR عند دخول النطاق فقط</span>
+              </li>
+            </ul>
+
+            <button type="button" onclick="confirmSafeMeetup()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-primary text-on-primary hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">qr_code_2</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">تأكيد الحجز وإصدار رمز اللقاء الآمن</span>
+            </button>
+          </section>
+
+          <!-- Confirmed Meetup Pass (Shown after booking) -->
+          <section id="confirmed-pass-card" hidden class="bg-surface-container-lowest rounded-lg border-2 border-trust-emerald shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-xl text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">تصريح اللقاء الآمن مؤكد</h3>
+              </div>
+              <span dir="ltr" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">#VR-SAFE-8492</span>
+            </div>
+
+            <div class="bg-surface-container-low rounded-md p-gutter-md flex flex-col items-center gap-gutter-sm border border-outline-variant">
+              <div id="geofence-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">gps_not_fixed</span>
+                <span data-design-text-token="label-sm">خارج النطاق — توجه لنقطة اللقاء</span>
+              </div>
+              <div class="w-32 h-32 rounded-md bg-pure-white border border-outline-variant flex items-center justify-center">
+                <span id="pass-qr-icon" class="material-symbols-outlined text-6xl text-outline opacity-40" aria-hidden="true">qr_code_2</span>
+              </div>
+              <p id="pass-summary" class="font-body text-body-sm text-on-surface-variant text-center" data-design-text-token="body-sm">كايرو فيستيفال سيتي • اليوم، 04:30 مساءً</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" onclick="simulateArriveInZone()" class="px-3 py-2 rounded-md bg-secondary text-on-secondary font-label text-label-sm hover:opacity-95">
+                <span data-design-text-token="label-sm">محاكاة دخول النطاق</span>
+              </button>
+              <button type="button" onclick="resetBooking()" class="px-3 py-2 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low">
+                <span data-design-text-token="label-sm">تعديل الموعد</span>
+              </button>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const HUBS = {
+      cfc: { name: 'كايرو فيستيفال سيتي', short: 'كايرو فيستيفال سيتي', address: 'التجمع الخامس، القاهرة الجديدة • بجوار مكتب خدمة العملاء', cx: 590, cy: 140 },
+      citystars: { name: 'سيتي ستارز مول', short: 'سيتي ستارز مول', address: 'مدينة نصر، القاهرة • البوابة الرئيسية 1', cx: 430, cy: 130 },
+      maadi: { name: 'المعادي جراند مول', short: 'المعادي جراند مول', address: 'المعادي، القاهرة • الساحة الأمامية', cx: 385, cy: 260 },
+      mallofarab: { name: 'مول العرب', short: 'مول العرب', address: '6 أكتوبر، الجيزة • ميدان جهينة بوابة 4', cx: 155, cy: 145 },
+      mallofegypt: { name: 'مول مصر', short: 'مول مصر', address: 'طريق الواحات، 6 أكتوبر • المدخل الرئيسي', cx: 185, cy: 245 }
+    };
+
+    const DEVICE_NAMES = {
+      macbook: 'MacBook Pro 16" M3',
+      sony: 'Sony A7 IV + 24-70mm',
+      iphone: 'iPhone 16 Pro',
+      ps5: 'PlayStation 5',
+      watch: 'Apple Watch Ultra 2'
+    };
+
+    let selectedHubKey = 'cfc';
+    let selectedSlot = 'اليوم، 04:30 مساءً';
+
+    function updateRadius(val) {
+      document.getElementById('radius-value').textContent = val + ' كم';
+      const ring = document.getElementById('geofence-ring');
+      if (ring) {
+        ring.setAttribute('r', String(35 + Number(val) * 20));
+      }
+    }
+
+    function selectHub(key) {
+      const hub = HUBS[key] || HUBS.cfc;
+      selectedHubKey = key;
+      document.getElementById('selected-hub-name').textContent = hub.name;
+      document.getElementById('selected-hub-address').textContent = hub.address;
+      document.getElementById('map-selected-badge').textContent = hub.short;
+
+      const ring = document.getElementById('geofence-ring');
+      if (ring) {
+        ring.setAttribute('cx', hub.cx);
+        ring.setAttribute('cy', hub.cy);
+      }
+
+      document.querySelectorAll('.hub-card').forEach(card => {
+        const active = card.dataset.hubCard === key;
+        card.className = active
+          ? 'hub-card bg-surface-container-lowest rounded-lg border-2 border-primary shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change'
+          : 'hub-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer hover:border-primary transition-colors duration-state-change';
+      });
+
+      document.querySelectorAll('.map-pin').forEach(pin => {
+        const active = pin.dataset.pin === key;
+        const label = pin.children[0];
+        const dot = pin.children[1];
+        if (active) {
+          label.className = 'px-2 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm shadow-sm whitespace-nowrap';
+          dot.className = 'w-8 h-8 rounded-full bg-primary text-on-primary border-2 border-pure-white shadow-md flex items-center justify-center';
+        } else {
+          label.className = 'px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-sm shadow-sm whitespace-nowrap';
+          dot.className = 'w-8 h-8 rounded-full bg-surface-container-lowest text-secondary border-2 border-secondary shadow-md flex items-center justify-center';
+        }
+      });
+    }
+
+    function filterHubs(area, btn) {
+      document.querySelectorAll('.area-tab').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'area-tab px-2.5 py-1 rounded-sm text-on-surface-variant font-label text-label-sm';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'area-tab px-2.5 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-sm';
+      document.querySelectorAll('.hub-card').forEach(card => {
+        card.hidden = area !== 'all' && card.dataset.area !== area;
+      });
+    }
+
+    function selectSlot(slotText, btn) {
+      selectedSlot = slotText;
+      document.querySelectorAll('.slot-btn').forEach(b => {
+        b.className = 'slot-btn py-2 px-3 rounded-md border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm tabular-nums';
+      });
+      btn.className = 'slot-btn py-2 px-3 rounded-md border border-primary bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums';
+    }
+
+    function confirmSafeMeetup() {
+      const hub = HUBS[selectedHubKey];
+      document.getElementById('pass-summary').textContent = `${hub.name} • ${selectedSlot}`;
+      document.getElementById('booking-form-card').hidden = true;
+      document.getElementById('confirmed-pass-card').hidden = false;
+    }
+
+    function simulateArriveInZone() {
+      const pill = document.getElementById('geofence-status-pill');
+      const qr = document.getElementById('pass-qr-icon');
+      pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm';
+      pill.innerHTML = '<span class="material-symbols-outlined text-base text-secondary" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">verified_user</span><span>تم التحقق: داخل النطاق الآمن ✓</span>';
+      qr.className = 'material-symbols-outlined text-6xl text-deep-slate-navy';
+    }
+
+    function resetBooking() {
+      document.getElementById('confirmed-pass-card').hidden = true;
+      document.getElementById('booking-form-card').hidden = false;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const dev = params.get('device');
+      if (dev && DEVICE_NAMES[dev]) {
+        document.getElementById('booking-device-badge').textContent = DEVICE_NAMES[dev];
+      }
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — Volt Rent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="34f16d7c202be238===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-slate-navy': '#0F172A',
+        'trust-emerald': '#10B981',
+        'electric-indigo': '#4F46E5',
+        'soft-cool-gray': '#F8FAFC',
+        'pure-white': '#FFFFFF',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#1D00A5',
+        'secondary': '#006C49',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#BEFFDB',
+        'on-secondary-container': '#003824',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'on-surface-variant': '#3F465C',
+        'outline': '#565E74',
+        'outline-variant': '#CBD5E1',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Cairo"', 'sans-serif'],
+        'headline': ['"Cairo"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[1024px] w-full bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="Dashboard.html" class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface whitespace-nowrap" data-design-text-token="headline-md">Volt Rent</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container w-fit whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">موثق بالهوية الوطنية</span>
+              </span>
+            </div>
+          </a>
+
+          <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-gutter-xs lg:gap-gutter-sm">
+            <a id="nav-dashboard-btn" href="index_1584a9.html" onclick="showUserDashboard(event)" class="px-3 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">لوحة التحكم</a>
+            <a href="home_b5fc0c.html" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">الأجهزة والفحص</a>
+            <a href="third_e0ec45.html" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">التسليم عن طريق Qr</a>
+            <a href="four.html" class="px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">النطاق الآمن</a>
+            <button id="nav-admin-btn" type="button" onclick="toggleAdminView()" class="inline-flex px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg items-center gap-gutter-xs whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg">لوحة الإدارة</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs lg:gap-gutter-sm relative">
+          <!-- Mobile Nav Toggle -->
+          <button type="button" onclick="toggleMobileNav()" aria-label="القائمة" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Notifications Button -->
+          <button id="notif-btn" onclick="toggleNotifications()" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
+            <span id="notif-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -start-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <!-- Add Device CTA -->
+          <button type="button" onclick="openAddDeviceModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-opacity duration-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">أضف جهاز للإيجار</span>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div id="notif-dropdown" hidden class="absolute top-12 end-0 w-80 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-lg p-gutter-md z-30 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">الإشعارات</span>
+              <button type="button" onclick="markAllNotifsRead()" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">تحديد الكل كمقروء</button>
+            </div>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="p-gutter-sm rounded-md bg-surface-container-low flex items-start gap-gutter-xs">
+                <span class="material-symbols-outlined text-base text-secondary shrink-0 mt-0.5" aria-hidden="true">verified</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">تم فحص سيريال MacBook Pro بنجاح</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">منذ 15 دقيقة</span>
+                </div>
+              </li>
+              <li class="p-gutter-sm rounded-md bg-surface-container-low flex items-start gap-gutter-xs">
+                <span class="material-symbols-outlined text-base text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">موعد تسليم Sony A7 IV اليوم 04:30 م</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">نقطة اللقاء: كايرو فيستيفال سيتي</span>
+                </div>
+              </li>
+              <li class="p-gutter-sm rounded-md bg-surface-container-low flex items-start gap-gutter-xs">
+                <span class="material-symbols-outlined text-base text-secondary shrink-0 mt-0.5" aria-hidden="true">lock</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">تم حجز مبلغ ضمان 1,200 ج.م</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">محفظة الضمان الآمن</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-nav" hidden aria-label="قائمة الجوال" class="md:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="Dashboard.html" class="px-3 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">لوحة التحكم</a>
+        <a href="../device-details/DeviceDetails.html" class="px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">الأجهزة والفحص</a>
+        <a href="../safe-zone/SafeZone.html" class="px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">النطاق الآمن</a>
+        <button type="button" onclick="toggleAdminView(); toggleMobileNav();" class="text-start px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">لوحة الإدارة</button>
+      </nav>
+    </header>
+
+    <!-- Main User Dashboard -->
+    <main id="user-dashboard-main" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-gutter-lg flex flex-col gap-gutter-lg flex-1">
+
+      <!-- Summary KPI Cards -->
+      <section aria-labelledby="kpi-heading">
+        <h1 id="kpi-heading" class="sr-only">ملخص الأداء والمحفظة</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">الأجهزة المؤجرة حالياً</span>
+              <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">devices</span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3 أجهزة</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">إجمالي الأرباح / المحفظة</span>
+              <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">account_balance_wallet</span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18,450 ج.م</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">مبالغ قيد الضمان</span>
+              <span class="material-symbols-outlined text-xl text-warning" aria-hidden="true">lock</span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4,200 ج.م</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">عدد الصفقات الناجحة</span>
+              <span class="material-symbols-outlined text-xl text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">12</p>
+              <span class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">تقييم 4.9</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Responsive 12-Col Layout: Listings + Upcoming Meetups -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Active Rental Listings (8 cols) -->
+        <section aria-labelledby="listings-heading" class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 id="listings-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">الأجهزة المعروضة للإيجار (<span id="device-count">6</span>)</h2>
+
+            <!-- Interactive Filter & Search Controls -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="relative">
+                <span class="material-symbols-outlined text-base text-on-surface-variant absolute top-1/2 -translate-y-1/2 start-2.5 pointer-events-none" aria-hidden="true">search</span>
+                <input id="device-search" type="search" oninput="filterDevices()" placeholder="ابحث عن جهاز..." aria-label="ابحث عن جهاز" class="ps-8 pe-3 py-1.5 rounded-md border border-outline-variant bg-surface-container-lowest font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 w-44 sm:w-52">
+              </div>
+
+              <div role="tablist" aria-label="تصفية الأجهزة" class="inline-flex items-center gap-gutter-xs p-1 rounded-md bg-surface-container-low border border-outline-variant">
+                <button type="button" role="tab" aria-selected="true" onclick="setStatusFilter(&#39;all&#39;, this)" class="filter-tab px-2.5 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">الكل</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" onclick="setStatusFilter(&#39;available&#39;, this)" class="filter-tab px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">متاح</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" onclick="setStatusFilter(&#39;rented&#39;, this)" class="filter-tab px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">مؤجر</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="devices-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Device 1: MacBook Pro -->
+            <article data-status="rented" data-name="MacBook Pro 16 M3 Max" class="device-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBscMHQFJusIPc0rVdx9a2Mfg8hCW7ZwYcn5KeHp_k5MdmFLBsh2wqx74ybZn3A4mJFERm8k6KcmmFl0fwP8EsBbw05l78mZQZ6Gn0_eDCmJp3uI7HyVE0E20GeE3X3ttFOSzkI5g-FenYczqIeoY2JVpRIsj1NebD-YIwpm1SjMztDeOKYlsGHH02LZ5fguFeQYhq8VzkW2tYobAd_obCN_qzO8QAzm4l-EOT8Rfq2IX2wPXjlGQ" alt="MacBook Pro 16 M3" class="w-20 h-20 rounded-md object-cover bg-surface-container-low shrink-0" data-stitch-original-src="e06e20218e4a6c1c===../../images/macbook_pro_16.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">MacBook Pro 16&#34; M3</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">مؤجر</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1,450 ج.م / يوم • 8,900 ج.م / أسبوع</p>
+                <a href="../device-details/DeviceDetails.html?device=macbook" class="font-label text-label-sm text-primary hover:underline w-fit" data-design-text-token="label-sm">تفاصيل وفحص السيريال</a>
+              </div>
+            </article>
+
+            <!-- Device 2: Sony A7 IV -->
+            <article data-status="available" data-name="Sony A7 IV 24-70mm" class="device-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZrgL85J5cLNOBnW29O5U_55casykGQKjmSwPLUjKR9cstambFpK7GkUWWuGdM__vI26HmH2umjHEzoDUl-bCd7Mrdy5dMNcI-0vtyqg7ZZ4Ff_3HmYLMeJmb7EfVsmgjbd2tisMnjxbNwEuYpWoa6u76bpzBK3UrFm7UpIWWfjDBUxNS8ilrUroGpenoGyMPzinCy7MW3g1DMNjbNhvIYB52bT4Yffk2Sd0IUJKVohprK" alt="Sony A7 IV Camera" class="w-20 h-20 rounded-md object-cover bg-surface-container-low shrink-0" data-stitch-original-src="2ebe3f29e29be8a2===../../images/sony_a7_iv.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Sony A7 IV + 24-70mm</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">متاح</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1,200 ج.م / يوم • 7,400 ج.م / أسبوع</p>
+                <a href="../device-details/DeviceDetails.html?device=sony" class="font-label text-label-sm text-primary hover:underline w-fit" data-design-text-token="label-sm">تفاصيل وفحص السيريال</a>
+              </div>
+            </article>
+
+            <!-- Device 3: Apple Watch Ultra 2 -->
+            <article data-status="available" data-name="Apple Watch Ultra 2" class="device-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCvi6yFKibFX3kGRw3tU9IYfgAIalYnJGrmeIMHQSIU3gsQzuFaD5nK2XxF-uejR4Y9yBHqoWsnA0c4Pz7_dO-MgrgKkXZp46unyhWpZabkLKEYypxqV0mTpgexk9ynWLanVg5YVz8rndrW4BTclxb1VmtZpG1WrMXEeOzuKNDN0t-ayvHHw-046riLA_kuX1cxjzMY_vfO2Ot5t0EEDMHUekiY75uSIhY3xKIm4Pds97DkA3IPPYYigRScQ" alt="Apple Watch Ultra 2" class="w-20 h-20 rounded-md object-cover bg-surface-container-low shrink-0" data-stitch-original-src="74dd5d32b4605b2b===../../images/apple_watch_ultra_2.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Apple Watch Ultra 2</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">متاح</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">350 ج.م / يوم • 2,100 ج.م / أسبوع</p>
+                <a href="../device-details/DeviceDetails.html?device=watch" class="font-label text-label-sm text-primary hover:underline w-fit" data-design-text-token="label-sm">تفاصيل وفحص السيريال</a>
+              </div>
+            </article>
+
+            <!-- Device 4: iPhone 16 Pro -->
+            <article data-status="rented" data-name="iPhone 16 Pro" class="device-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx6cAi6W3WkZPmabtzAFLi8DM6CL9Rfyt-Fd8nbsvCRKoSweUMgfm9zPTUsK63eoLXYnx9sGN6Y7eEMuYXmtg7IwW1FoSTEq6Ryh5bAKk2y-JWnTrGflrQwlB0DNT3wEELpa_pAX-oyV4LYjx_HHH6NAalmT8bWjSKzQ1b5ZR4s5WPQY_W-Um_CNuK063T5E42GI7d_LAG_at1sN00W3zfTNjxAV_Iua97JfPU1nnVGY1lhqw" alt="iPhone 16 Pro" class="w-20 h-20 rounded-md object-cover bg-surface-container-low shrink-0" data-stitch-original-src="80b3ce93363bc086===../../images/iphone_16_pro.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">iPhone 16 Pro</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">مؤجر</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">950 ج.م / يوم • 5,800 ج.م / أسبوع</p>
+                <a href="../device-details/DeviceDetails.html?device=iphone" class="font-label text-label-sm text-primary hover:underline w-fit" data-design-text-token="label-sm">تفاصيل وفحص السيريال</a>
+              </div>
+            </article>
+
+            <!-- Device 5: PlayStation 5 -->
+            <article data-status="available" data-name="PlayStation 5" class="device-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCehkAUaXP0O8ndSy3aB1CUPhb1xZmfZlJoTlFQlRgYo9IWdmO11H60EjziQiJfcdmKueSCUEtjde37uqC9X18clFQxOoVaXxzrEErIhvp5snOaZ5jXNlMlqbs1hI9_YZONpN9X-sms-XALZvjfTWEYrBAcakvNsY6BdbyFOLfvnQPnSSgxgao3TW6hnEHfld80y84iCTVPzClLuqLkla6KHXiwn0tdysdRbIvFsUrpgHKOgeWJ" alt="PlayStation 5" class="w-20 h-20 rounded-md object-cover bg-surface-container-low shrink-0" data-stitch-original-src="5e6a0f7b5df835fb===../../images/playstation_5.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">PlayStation 5 + ذراعين</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">متاح</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">650 ج.م / يوم • 3,900 ج.م / أسبوع</p>
+                <a href="../device-details/DeviceDetails.html?device=ps5" class="font-label text-label-sm text-primary hover:underline w-fit" data-design-text-token="label-sm">تفاصيل وفحص السيريال</a>
+              </div>
+            </article>
+
+            <!-- Device 6: MacBook Condition Kit -->
+            <article data-status="available" data-name="MacBook Pro 14 M3 Pro" class="device-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7_Do7PYQVC0SwEfQky1VIVKSBQdS8F4sTNputqcHb4z2Gl9khp6cSr_gUriK4KUczHX_InOBKTjXEzLPvvsXaRHljOIZTNy2rRgja5mNIBwzFHcDJK5ovIMoLjQxjZGLCZYxGMOLaJz-DsVePnNQEgBeoRBxhSKhvt4eJmJgsBmcKl7gHF2OgOkh650H9IFTJVGHujVqp-o7-MejZzYn68CIMvtFJItpmb9FcFfKsrhw9OUyFJHOT2DtsrumqNww" alt="MacBook Pro 14 M3 Pro" class="w-20 h-20 rounded-md object-cover bg-surface-container-low shrink-0" data-stitch-original-src="016da48f536e2b8a===../../images/macbook_condition_proof.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">MacBook Pro 14&#34; M3 Pro</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">متاح</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1,150 ج.م / يوم • 7,000 ج.م / أسبوع</p>
+                <a href="../device-details/DeviceDetails.html?device=macbook" class="font-label text-label-sm text-primary hover:underline w-fit" data-design-text-token="label-sm">تفاصيل وفحص السيريال</a>
+              </div>
+            </article>
+          </div>
+
+          <div id="empty-devices" hidden class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-3xl text-on-surface-variant" aria-hidden="true">devices_off</span>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">لا توجد أجهزة مطابقة للبحث</p>
+            <button type="button" onclick="resetFilters()" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">عرض جميع الأجهزة</button>
+          </div>
+        </section>
+
+        <!-- Upcoming Safe Meetups Widget (4 cols) -->
+        <aside aria-labelledby="meetups-heading" class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="meetups-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">مواعيد التسليم الآمنة</h2>
+            <a href="../safe-zone/SafeZone.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">النطاق الآمن</a>
+          </div>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">تسليم Sony A7 IV للمستأجر عمر</h3>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">اليوم، 04:30 مساءً • كايرو فيستيفال سيتي</p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-sm text-secondary" aria-hidden="true">videocam</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">مؤمّن</span>
+              </span>
+            </header>
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">ضمان محجوز: 1,200 ج.م</span>
+              <button type="button" onclick="openQrModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">qr_code_2</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">عرض رمز الاستلام QR</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Safe Zone Quick Banner -->
+          <a href="../safe-zone/SafeZone.html" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">shield_lock</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">خريطة النطاق الآمن</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">5 نقاط لقاء معتمدة بالكاميرات والأمن</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">arrow_back</span>
+          </a>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Admin Screen (Hidden by default; toggled via nav button) -->
+    <section id="admin-screen-section" hidden class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-gutter-lg flex flex-col gap-gutter-lg flex-1" aria-labelledby="admin-heading">
+      <div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 id="admin-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">لوحة تحكم الإدارة (Admin)</h2>
+              <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">صلاحية أدمن</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">مراجعة طلبات توثيق الهوية، اعتماد الأجهزة، وإدارة النزاعات</p>
+          </div>
+        </div>
+        <button type="button" onclick="showUserDashboard()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          <span data-design-text-token="label-sm">العودة للوحة المستخدم</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <section class="lg:col-span-7 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">مراجعة طلبات توثيق الهوية (KYC)</h3>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">البطاقة + السيلفي</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="rounded-md border border-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">أحمد محمود الشريف</h4>
+                  <span data-kyc-status class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">قيد المراجعة</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">الرقم القومي: 2980415•••••18 • مرفق: وجه وظهر + سيلفي</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="handleKycAction(this, &#39;approved&#39;)" class="px-gutter-sm py-1.5 rounded-md bg-secondary text-on-secondary font-label text-label-sm hover:opacity-95">قبول</button>
+                <button type="button" onclick="handleKycAction(this, &#39;rejected&#39;)" class="px-gutter-sm py-1.5 rounded-md bg-error-container text-on-error-container font-label text-label-sm hover:opacity-95">رفض</button>
+              </div>
+            </article>
+
+            <article class="rounded-md border border-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <h4 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">سارة خالد حسن</h4>
+                  <span data-kyc-status class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">قيد المراجعة</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">الرقم القومي: 3010922•••••42 • مرفق: وجه وظهر + سيلفي</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="handleKycAction(this, &#39;approved&#39;)" class="px-gutter-sm py-1.5 rounded-md bg-secondary text-on-secondary font-label text-label-sm hover:opacity-95">قبول</button>
+                <button type="button" onclick="handleKycAction(this, &#39;rejected&#39;)" class="px-gutter-sm py-1.5 rounded-md bg-error-container text-on-error-container font-label text-label-sm hover:opacity-95">رفض</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="lg:col-span-5 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">اعتماد الأجهزة الجديدة</h3>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">فحص السيريال</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="rounded-md border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h4 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">MacBook Pro 16&#34; M3 Max</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">المالك: كريم طارق • 1,450 ج.م/يوم</p>
+              </div>
+              <button type="button" onclick="handleDeviceAction(this)" class="px-gutter-sm py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm shrink-0">اعتماد النشر</button>
+            </article>
+
+            <article class="rounded-md border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h4 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Sony A7 IV + 24-70mm</h4>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">المالك: عمر شريف • 1,100 ج.م/يوم</p>
+              </div>
+              <button type="button" onclick="handleDeviceAction(this)" class="px-gutter-sm py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm shrink-0">اعتماد النشر</button>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- QR Handover Modal -->
+  <div id="qr-modal" hidden class="fixed inset-0 z-50 bg-deep-slate-navy/50 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">رمز الاستلام الآمن QR</h3>
+        <button type="button" onclick="closeQrModal()" aria-label="إغلاق" class="w-8 h-8 rounded-full border border-outline-variant inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="bg-surface-container-low rounded-md p-gutter-lg flex flex-col items-center gap-gutter-sm border border-outline-variant">
+        <div class="w-36 h-36 rounded-md bg-pure-white border border-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-6xl text-deep-slate-navy" aria-hidden="true">qr_code_2</span>
+        </div>
+        <span dir="ltr" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">VR-HANDOVER-8492</span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">صالح داخل كايرو فيستيفال سيتي فقط</span>
+      </div>
+      <a href="../safe-zone/SafeZone.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+        <span data-design-text-token="label-lg">فتح صفحة النطاق الآمن</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Add Device Modal -->
+  <div id="add-device-modal" hidden class="fixed inset-0 z-50 bg-deep-slate-navy/50 flex items-center justify-center p-gutter-md">
+    <form onsubmit="submitNewDevice(event)" class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">إضافة جهاز جديد للإيجار</h3>
+        <button type="button" onclick="closeAddDeviceModal()" aria-label="إغلاق" class="w-8 h-8 rounded-full border border-outline-variant inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">اسم الجهاز</span>
+          <input id="new-device-name" type="text" required placeholder="مثال: DJI Osmo Pocket 3" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">السعر اليومي (ج.م)</span>
+            <input id="new-device-daily" type="number" required min="100" value="550" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">السعر الأسبوعي (ج.م)</span>
+            <input id="new-device-weekly" type="number" required min="500" value="3200" class="rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+        <span data-design-text-token="label-lg">نشر الجهاز في لوحة التحكم</span>
+      </button>
+    </form>
+  </div>
+
+  <script data-stitch-original-script="2ebe3f29e29be8a2===../../images/sony_a7_iv.jpg">
+    let currentFilter = 'all';
+
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      if (nav) nav.hidden = !nav.hidden;
+    }
+
+    function toggleNotifications() {
+      const dd = document.getElementById('notif-dropdown');
+      if (dd) dd.hidden = !dd.hidden;
+    }
+
+    function markAllNotifsRead() {
+      const badge = document.getElementById('notif-badge');
+      const dd = document.getElementById('notif-dropdown');
+      if (badge) badge.hidden = true;
+      if (dd) dd.hidden = true;
+    }
+
+    function setStatusFilter(status, btn) {
+      currentFilter = status;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.setAttribute('aria-selected', 'false');
+        tab.className = 'filter-tab px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'filter-tab px-2.5 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-sm transition-colors duration-state-change';
+      filterDevices();
+    }
+
+    function filterDevices() {
+      const query = (document.getElementById('device-search')?.value || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.device-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const status = card.dataset.status;
+        const name = (card.dataset.name || '').toLowerCase();
+        const matchesStatus = currentFilter === 'all' || status === currentFilter;
+        const matchesQuery = !query || name.includes(query);
+        if (matchesStatus && matchesQuery) {
+          card.hidden = false;
+          visible++;
+        } else {
+          card.hidden = true;
+        }
+      });
+      const countEl = document.getElementById('device-count');
+      const emptyEl = document.getElementById('empty-devices');
+      if (countEl) countEl.textContent = visible;
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    function resetFilters() {
+      const search = document.getElementById('device-search');
+      if (search) search.value = '';
+      const firstTab = document.querySelector('.filter-tab');
+      if (firstTab) setStatusFilter('all', firstTab);
+    }
+
+    function openQrModal() {
+      const m = document.getElementById('qr-modal');
+      if (m) m.hidden = false;
+    }
+
+    function closeQrModal() {
+      const m = document.getElementById('qr-modal');
+      if (m) m.hidden = true;
+    }
+
+    function openAddDeviceModal() {
+      const m = document.getElementById('add-device-modal');
+      if (m) m.hidden = false;
+    }
+
+    function closeAddDeviceModal() {
+      const m = document.getElementById('add-device-modal');
+      if (m) m.hidden = true;
+    }
+
+    function submitNewDevice(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-device-name').value.trim();
+      const daily = Number(document.getElementById('new-device-daily').value).toLocaleString('en-US');
+      const weekly = Number(document.getElementById('new-device-weekly').value).toLocaleString('en-US');
+      const grid = document.getElementById('devices-grid');
+      const card = document.createElement('article');
+      card.dataset.status = 'available';
+      card.dataset.name = name;
+      card.className = 'device-card bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md h-full';
+      card.innerHTML = `
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZrgL85J5cLNOBnW29O5U_55casykGQKjmSwPLUjKR9cstambFpK7GkUWWuGdM__vI26HmH2umjHEzoDUl-bCd7Mrdy5dMNcI-0vtyqg7ZZ4Ff_3HmYLMeJmb7EfVsmgjbd2tisMnjxbNwEuYpWoa6u76bpzBK3UrFm7UpIWWfjDBUxNS8ilrUroGpenoGyMPzinCy7MW3g1DMNjbNhvIYB52bT4Yffk2Sd0IUJKVohprK" alt="${name}" class="w-20 h-20 rounded-md object-cover bg-surface-container-low shrink-0">
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">${name}</h3>
+            <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">متاح</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">${daily} ج.م / يوم • ${weekly} ج.م / أسبوع</p>
+          <a href="../device-details/DeviceDetails.html?device=sony" class="font-label text-label-sm text-primary hover:underline w-fit" data-design-text-token="label-sm">تفاصيل وفحص السيريال</a>
+        </div>
+      `;
+      grid.prepend(card);
+      closeAddDeviceModal();
+      e.target.reset();
+      filterDevices();
+    }
+
+    function toggleAdminView() {
+      const adminSection = document.getElementById('admin-screen-section');
+      const userMain = document.getElementById('user-dashboard-main');
+      const navAdminBtn = document.getElementById('nav-admin-btn');
+      const navDashboardBtn = document.getElementById('nav-dashboard-btn');
+      const showAdmin = adminSection.hidden;
+      adminSection.hidden = !showAdmin;
+      userMain.hidden = showAdmin;
+      if (showAdmin) {
+        navAdminBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+        navAdminBtn.classList.remove('text-on-surface-variant');
+        navDashboardBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        navDashboardBtn.classList.add('text-on-surface-variant');
+      } else {
+        navDashboardBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+        navDashboardBtn.classList.remove('text-on-surface-variant');
+        navAdminBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        navAdminBtn.classList.add('text-on-surface-variant');
+      }
+    }
+
+    function showUserDashboard(event) {
+      if (event) event.preventDefault();
+      const adminSection = document.getElementById('admin-screen-section');
+      if (!adminSection.hidden) toggleAdminView();
+    }
+
+    function handleKycAction(btn, decision) {
+      const card = btn.closest('article');
+      const badge = card?.querySelector('[data-kyc-status]');
+      if (!badge) return;
+      if (decision === 'approved') {
+        badge.textContent = 'تم التوثيق';
+        badge.className = 'px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm';
+      } else {
+        badge.textContent = 'مرفوض';
+        badge.className = 'px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+      }
+    }
+
+    function handleDeviceAction(btn) {
+      btn.textContent = 'معتمد ✓';
+      btn.disabled = true;
+      btn.className = 'px-gutter-sm py-1.5 rounded-md bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0';
+    }
+  </script>
+
+
+</body></html>
